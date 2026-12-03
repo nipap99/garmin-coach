@@ -232,6 +232,8 @@ Gotcha: `db.get_recent_activities()` defaults to `LIMIT 200`. Pass a high `limit
     stay on each row as `garmin_resting_cal` and `garmin_total_cal`.
   - Every consumer reads the corrected numbers: the energy-balance charts, the Today card,
     Calibration, the Calories tab, the weekly report and the MCP `recent_calories` tool.
+  - **Updated 2026-12-03:** the cut is now a fixed **200 kcal/day** off Garmin's resting (not the
+    full ~330 to the formula BMR). Setting `resting_gap_kcal` (default 200) changes it.
   - The correction is a ratio, so today's unfinished day stays proportional.
   - To switch it off: `db.set_setting("calorie_resting_source", "garmin")`. Re-check it every
     few weeks against the weight trend, since body fat % feeds the BMR.

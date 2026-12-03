@@ -1089,12 +1089,18 @@ def _correct_resting(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     Setting ``calorie_resting_source`` = 'garmin' switches the correction off."""
     if (get_setting("calorie_resting_source", "formula") or "formula") != "formula":
         return rows
-    bmr = get_bmr_formula()
     full = sorted(float(r["resting_cal"]) for r in rows
                   if r.get("resting_cal") and float(r["resting_cal"]) >= 1500)
-    if not bmr or not full:
+    if not full:
         return rows
-    ratio = bmr / full[len(full) // 2]          # median full-day Garmin resting
+    # Garmin's resting is cut by a fixed gap (setting ``resting_gap_kcal``, default 200 kcal/day,
+    # chosen 2026-12-03; the formula alone said ~330). Falls back to nothing if unset/invalid.
+    try:
+        gap = float(get_setting("resting_gap_kcal", "200") or 200)
+    except ValueError:
+        gap = 200.0
+    median = full[len(full) // 2]               # median full-day Garmin resting
+    ratio = max(median - gap, 0) / median
     for r in rows:
         if r.get("resting_cal") is None:
             continue

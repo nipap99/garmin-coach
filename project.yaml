@@ -1,0 +1,23 @@
+# project.yaml: live state of this project, read by HQ (Desktop\HQ) and by agents.
+# Update at the end of every working session. Format: HQ\standards\doc-templates\project.yaml
+id: garmin-coach
+name: Garmin Coach
+status: maintaining
+phase: "in daily use; nightly sync + Sunday report + MCP server"
+one_liner: Local running coach on your Garmin data, with dashboards, a weekly PDF and an MCP server for Claude.
+last_updated: 2026-11-25
+owner_agent: null
+
+next_actions:
+  - none recorded (see PROJECT.md)
+blockers: []
+waiting_on_user: []
+
+docs:
+  start_here: PROJECT.md
+  handoff: PROJECT.md
+  log: null   # git history is the record
+
+links:
+  uses: []
+  feeds: [myhealth]   # possible shared food data later
